@@ -1,6 +1,8 @@
 body {
   font-family: Arial, Helvetica, sans-serif;
   background-color: #F0F0FF;
+  margin: 0;
+  padding: 15px; /* Un piccolo margine dai bordi su schermi piccoli */
 }
 
 header {
@@ -10,9 +12,11 @@ header {
   border-radius: 8px;
   display: flex;
   align-items: center;      
-  justify-content: flex-end;  
+  justify-content: center;  /* Centra logo e titolo dentro l'header */
   gap: 20px;     
   border-bottom: 10px solid #0099B8;
+  max-width: 1200px;
+  margin: 0 auto;           /* Centra il blocco header nella pagina */
 }
 
 header img {
@@ -23,16 +27,17 @@ header img {
 
 header h1 {
   margin: 0;
-  font-size: 34px;
+  font-size: 40px;
 }
 
 nav {
   background-color: white;
   padding: 8px 5px; 
-  margin-top: 10px;
-  margin-bottom: 10px;
   border-radius: 8px;
   border: 1px solid grey;
+  max-width: 1200px;        /* Stessa larghezza dell'header */
+  margin: 10px auto;        /* 10px sopra/sotto, centrato ai lati */
+  box-sizing: border-box;
 }
 
 nav ul.menu {
@@ -45,11 +50,9 @@ nav ul.menu {
   gap: 4px;
 }
 
-
 nav li.dropdown {
   position: relative;
 }
-
 
 nav a {
   display: block;
@@ -61,12 +64,10 @@ nav a {
   border-radius: 4px;
 }
 
-
 nav li.dropdown:hover > a {
   background-color: #00007D;
   color: white;
 }
-
 
 .dropdown-content {
   display: none;
@@ -85,7 +86,6 @@ nav li.dropdown:hover > a {
   text-align: left;
 }
 
-
 .dropdown-content li a {
   color: #030340;
   font-weight: normal;
@@ -93,24 +93,26 @@ nav li.dropdown:hover > a {
   border-radius: 0;
 }
 
-
 .dropdown-content li a:hover {
   background-color: #00007D;
   color: white;
 }
-
 
 nav li.dropdown:hover .dropdown-content {
   display: block;
 }
 
 footer {
-  background-color:#000066;
+  background-color: #000066;
   color: white;
   padding: 30px 20px;
+  border-radius: 8px;       /* Aggiunto per coerenza con l'header */
   display: flex;
-  align-items: center;       
+  align-items: center;
+  justify-content: center;  /* Centra il contenuto del footer */
   gap: 20px;     
   border-top: 10px solid #0099B8;
-  margin: 0 0 0 0;
+  max-width: 1200px;        /* Stessa larghezza dell'header */
+  margin: 10px auto 0 auto; /* Centrato ai lati */
+  box-sizing: border-box;
 }
