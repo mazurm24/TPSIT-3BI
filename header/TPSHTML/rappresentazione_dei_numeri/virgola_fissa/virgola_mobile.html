@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistemi di comunicazione</title>
+  <link rel="stylesheet" href="stylet.css">
+</head>
+<body>
+
+  <header>
+    <img src="logo.svg" alt="logo del sito">
+    <h1>Sistemi di comunicazione</h1>
+  </header>
+
+  <nav>
+    <ul class="menu">
+      <li class="dropdown">
+        <a href="sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Modello sorgente-destinatario</a></li>
+          <li><a href="#">Codici, interfacce e protocolli</a></li>
+          <li><a href="#">Analogico, discreto e binario</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Sistema decimale e binario</a></li>
+          <li><a href="#">Ottale ed esadecimale</a></li>
+          <li><a href="#">Conversioni di base</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="./rappresentazione_dei_numeri/virgola_fissa/sitotpsit.html">Virgola fissa (Fixed Point)</a></li>
+          <li><a href="#">Virgola mobile (IEEE 754)</a></li>
+          <li><a href="#">Range dei valori e overflow</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="rappresentazione_numeri.html">Rappresentazione dei numeri ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Modulo e segno</a></li>
+          <li><a href="#">Complemento a 1 (Ca1)</a></li>
+          <li><a href="#">Complemento a 2 (Ca2)</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Codice BCD naturale</a></li>
+          <li><a href="#">Codice AIKEN (2421)</a></li>
+          <li><a href="#">Proprietà autocomplementante</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="immagini.html">Immagini ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Raster</a></li>
+          <li><a href="#">Vettoriali</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="git.html">Git ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Git</a></li>
+          <li><a href="#">Git Bash</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <main>
+
+            <div class="scatola">
+              <div class="introduzione">
+                <h2>INTRODUZIONE</h2>
+                <p>
+                  Quando si lavora con i computer e l'elettronica digitale, gestire i numeri con la virgola non è sempre scontato. La virgola fissa risolve il problema nel modo più semplice e diretto possibile: si decide fin dall'inizio quanti bit dedicare alla parte intera e quanti a quella decimale, e quella posizione non cambia mai.
+                </p>
+                <p>
+                  A differenza della virgola mobile, che si adatta dinamicamente per coprire numeri enormi o minuscoli, questo approccio punta tutto sulla semplicità.
+              </p>
+                  Il risultato è un enorme vantaggio in termini di velocità e risparmio energetico, perché l'hardware fa molta meno fatica a fare i conti e mantiene sempre la stessa identica precisione. È il motivo per cui la virgola fissa è ancora oggi la scelta preferita nei sistemi embedded, nell'elaborazione di audio e video, e persino nella finanza, dove non ci si può permettere neanche un minimo errore sui centesimi.
+                </p>
+              </div>
+
+            
+          </div>
+
+            <div class="linea"></div>
+
+            <h3 id="struttura">STRUTTURA</h3>
+            <p>
+                La struttura della virgola fissa divide una parola binaria di lunghezza fissa in un eventuale bit di segno, una parte intera e una parte frazionaria separate da un punto implicito. Il numero di bit assegnato a ciascun campo determina l'intervallo rappresentabile e la risoluzione costante del formato. 
+            </p>
+
+            <h3 id="vantaggi">VANTAGGI E LIMITI</h3>
+                <ul>
+                    <li><h4>vantaggi</h4></li>
+                    <p>
+                        La virgola fissa offre prestazioni elevate e bassa latenza perché riutilizza unità aritmetiche intere semplici, riducendo area del silicio, consumo energetico e costi su hardware embedded o privo di FPU. Garantisce una risoluzione costante su tutto l'intervallo e un comportamento deterministico senza casi anomali come NaN o infiniti. 
+                    </p>
+
+                    <li><h4>limiti</h4></li>
+                    <p>
+                        I limiti della virgola fissa riguardano soprattutto la gamma dinamica ridotta, che espone facilmente a overflow e underflow quando i segnali variano molto. Richiede inoltre una progettazione attenta per scegliere la scala, riallineare i bit dopo le operazioni e prevenire perdite di   precisione.
+                    </p>
+                </ul>
+
+                <table>
+                <tr>
+                    <td rowspan="3" class="sfondo"><a href="#struttura">STRUTTURA</a></td>
+                    <td>segno</td>
+                    <td>1=negativo ; 0=positivo</td>
+                </tr>
+                <tr>
+                    <td>parte intera</td>
+                    <td>parte alla sinistra della virgola / punto</td>
+                </tr>
+                <tr>
+                    <td>parte decimale</td>
+                    <td>parte a sinistra della virgola / punto</td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="sfondo"><a href="#vantaggi">VANTAGGI E LIMITI</a></td>
+                    <td>vantaggi</td>
+                    <td>Veloce, deterministica, basso consumo, hardware semplice e risoluzione costante (range dinamico limitato).</td>
+                </tr>
+                <tr>
+                    <td>limiti</td>
+                    <td>Range dinamico limitato, rischio di overflow e underflow, gestione manuale dello scaling e minore flessibilità di sviluppo.</td>
+                </tr>
+            </table>
+
+
+                <div class="linea"></div>
+        </main>
+  </main>
+
+  <footer>
+    <p>TPSIT – Sistemi di comunicazione</p>
+  </footer>
+
+</body>
+</html>
