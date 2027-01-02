@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <html lang="it">
+        <meta charset="UTF-8" />
+        <meta name="author" content="Taniya Lal" />
+        <meta name="description" content="Pagina HTML su immagini raster e vettoriali" />
+        <meta name="keywords" content="raster, vettoriale, immagini" />
+        <title>Immagini Raster, Pixel e Profondità di colore</title>
+        <link rel="stylesheet" href="raster.css" />
+    </head>
+
+    <body>
+        
+        <header>
+            <img src="logo.svg" alt="logo del sito">
+            <h1><a href="index.html">Tecnologie e Progettazione di Sistemi Informatici e di Telecomunicazioni</a></h1>
+        </header>
+
+        <nav>
+            <ul class="menu">
+                <li class="dropdown">
+                    <a href="sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Modello sorgente-destinatario</a></li>
+                        <li><a href="#">Codici, interfacce e protocolli</a></li>
+                        <li><a href="#">Analogico, discreto e binario</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Sistema decimale e binario</a></li>
+                        <li><a href="#">Ottale ed esadecimale</a></li>
+                        <li><a href="#">Conversioni di base</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="./rappresentazione_dei_numeri/virgola_fissa/VirgolaFissa.html">Virgola fissa (Fixed Point)</a></li>
+                        <li><a href="#">Virgola mobile (IEEE 754)</a></li>
+                        <li><a href="#">Range dei valori e overflow</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="Rappresentazione_numeri_relativi.html">Rappresentazione dei numeri relativi ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#Modulo_e_Segno">Modulo e segno</a></li>
+                        <li><a href="#CA1">Complemento a 1</a></li>
+                        <li><a href="#CA2">Complemento a 2</a></li>
+                        <li><a href="#Eccesso">Eccesso alla 2n-1</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Codice BCD naturale</a></li>
+                        <li><a href="#">Codice AIKEN (2421)</a></li>
+                        <li><a href="#">Proprietà autocomplementante</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="immagini.html">Immagini ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="raster.html">Immagini Raster, Pixel e Profondità di colore</a></li>
+                        <li><a href="risoluzione.html">Risoluzione grafica, Stampa e Schermi</a></li>
+                        <li><a href="compressione.html">Compressione delle immagini e Formati principali</a></li>
+                        <li><a href="vettoriali.html">Le immagini Vettoriali e il confronto con il Raster</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="git.html">Git ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Git</a></li>
+                        <li><a href="#">Git Bash</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <article>
+                <h2>Immagini Raster, Pixel e Profondità di colore</h2>
+                    <section>
+                        <h3>Che cos'è la codifica bitmap?</h3>
+                        <p>
+                            La rappresentazione di un'immagine mediante la codifica dei
+                            singoli punti che la compongono viene chiamata <strong>codifica 
+                            bitmap (o raster)</strong>. L'immagine viene suddivisa in una griglia
+                            di cellette elementari chiamate <strong>pixel (picture element)</strong>, 
+                            che rappresentano l'unità di misura di riferimento delle 
+                            immagini digitalizzate. Più fitta è questa rete di cellette, ovvero 
+                            maggiore è il numero di colonne e di righe della griglia, maggiore
+                            sarà la definizione dell'immagine (spesso espressa in Megapixel, 
+                            moltiplicando la larghezza per l'altezza in pixel) e migliore risulterà la sua qualità visiva.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h3>La profondità di colore</h3>
+                            <p>
+                                Il numero di bit utilizzati per codificare il colore di un singolo pixel prende il nome 
+                                di <strong>profondità di colore (o profondità di codifica)</strong>. A seconda di quanti bit vengono 
+                                assegnati a ciascun pixel, cambiano le possibilità cromatiche dell'immagine:
+                            </p>
+
+                            <ul>
+                                <li>
+                                    <strong>1 bit (Bianco e nero)</strong>: utilizza un solo bit per ogni celletta, permettendo di rappresentare 
+                                    esclusivamente due stati (bianco o nero);
+                                </li>
+                                <li>
+                                    <strong>4 bit (16 colori o livelli di grigio)</strong>: consente di definire 2⁴ = 16 tonalità differenti;
+                                </li>
+                                <li>
+                                    <strong>8 bit (256 colori o livelli di grigio)</strong>: utilizza un intero byte per pixel, offrendo 2⁸ = 256 sfumature 
+                                    di grigio oppure 256 colori selezionati da una specifica tavolozza (colormap);
+                                </li>
+                                <li>
+                                    <strong>24 bit (True Color o colori reali)</strong>: dedica un byte (8 bit) a ciascuna 
+                                    delle tre componenti cromatiche fondamentali RGB (Rosso, Verde, Blu), raggiungendo circa 16 milioni di colori. 
+                                </li>
+                            </ul>
+
+                            <p>
+                                Se si aggiunge una quarta componente per gestire la trasparenza (canale Alfa), la codifica arriva a 32 bit.
+                            </p>
+                    </section>
+                    
+                    <section>
+                        <h3>Come si calcola il peso di un'immagine?</h3>
+                            <p>
+                                Con il termine <strong>peso</strong> si intende l'occupazione di memoria di un file immagine non compresso. 
+                                Per calcolarlo è sufficiente moltiplicare il numero totale di pixel (<strong>definizione</strong>) per il numero 
+                                di byte necessari a codificare ogni singolo pixel (<strong>profondità</strong>). Ad esempio, un'immagine 
+                                di 640 × 480 pixel conta 307.200 pixel; se salvata in True Color (3 byte per pixel), 
+                                occuperà 921.600 byte, pari a circa 921,6 KB (o 900 KiB dividendo per 1024).
+                            </p>
+                    </section>
+            </article>
+        </main>
+		<footer>
+			<p>
+				TPSIT
+			</p>
+			<p>
+				Realizzato dalla class 3BI a.s. 2026-2027
+			</p>
+			<p>
+				ITIS "Leonardo da Vinci" di Carpi (MO)
+			</p>
+		</footer>
+    </body>
+</html>

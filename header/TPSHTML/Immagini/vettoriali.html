@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <html lang="it">
+        <meta charset="UTF-8" />
+        <meta name="author" content="Taniya Lal" />
+        <meta name="description" content="Pagina HTML su immagini raster e vettoriali" />
+        <meta name="keywords" content="raster, vettoriale, immagini" />
+        <title>Le Immagini Vettoriali e il Confronto con il Raster</title>
+        <link rel="stylesheet" href="vettoriali.css" />
+    </head>
+
+    <body>
+        
+        <header>
+            <img src="logo.svg" alt="logo del sito">
+            <h1><a href="index.html">Tecnologie e Progettazione di Sistemi Informatici e di Telecomunicazioni</a></h1>
+        </header>
+
+        <nav>
+            <ul class="menu">
+                <li class="dropdown">
+                    <a href="sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Modello sorgente-destinatario</a></li>
+                        <li><a href="#">Codici, interfacce e protocolli</a></li>
+                        <li><a href="#">Analogico, discreto e binario</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Sistema decimale e binario</a></li>
+                        <li><a href="#">Ottale ed esadecimale</a></li>
+                        <li><a href="#">Conversioni di base</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="./rappresentazione_dei_numeri/virgola_fissa/VirgolaFissa.html">Virgola fissa (Fixed Point)</a></li>
+                        <li><a href="#">Virgola mobile (IEEE 754)</a></li>
+                        <li><a href="#">Range dei valori e overflow</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="Rappresentazione_numeri_relativi.html">Rappresentazione dei numeri relativi ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#Modulo_e_Segno">Modulo e segno</a></li>
+                        <li><a href="#CA1">Complemento a 1</a></li>
+                        <li><a href="#CA2">Complemento a 2</a></li>
+                        <li><a href="#Eccesso">Eccesso alla 2n-1</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Codice BCD naturale</a></li>
+                        <li><a href="#">Codice AIKEN (2421)</a></li>
+                        <li><a href="#">Proprietà autocomplementante</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="immagini.html">Immagini ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="raster.html">Immagini Raster, Pixel e Profondità di colore</a></li>
+                        <li><a href="risoluzione.html">Risoluzione grafica, Stampa e Schermi</a></li>
+                        <li><a href="compressione.html">Compressione delle immagini e Formati principali</a></li>
+                        <li><a href="vettoriali.html">Le immagini Vettoriali e il confronto con il Raster</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="git.html">Git ▾</a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Git</a></li>
+                        <li><a href="#">Git Bash</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <article>
+                <h2>Le Immagini Vettoriali e il Confronto con il Raster</h2>
+                    <section>
+                        <h3>Come funziona la grafica vettoriale?</h3>
+                            <p>
+                                A differenza delle immagini raster, la <strong>grafica vettoriale</strong> non memorizza il colore di ogni singolo pixel, 
+                                ma descrive gli elementi dell'immagine attraverso funzioni matematiche. 
+                                Ogni forma (punti, linee, curve, cerchi, poligoni) viene codificata tramite un identificatore 
+                                geometrico e una serie di parametri, come le coordinate dei vertici, il raggio o il colore di riempimento.
+                            </p>
+                    </section>
+
+                    <section>
+                        <h3>Vantaggi, limiti e formati</h3>
+                            <p>
+                                Il principale punto di forza delle immagini vettoriali è la <strong>scalabilità</strong>: essendo basate su formule matematiche, 
+                                possono essere ingrandite o ridotte a qualsiasi dimensione senza alcuna perdita di qualità né aumento del peso 
+                                del file, che resta estremamente ridotto. Di contro, questa tecnica è adatta solo a disegni geometrici, 
+                                loghi, illustrazioni tecniche e aree a colori piatti, mentre non è utilizzabile per rappresentare fotografie 
+                                o immagini pittoriche complesse.
+                                I formati vettoriali più diffusi includono <strong>SVG</strong> (standard nativo per i browser web), 
+                                <strong>AI</strong> (Adobe Illustrator), <strong>CDR</strong> (Corel Draw), <strong>DWG</strong> e 
+                                <strong>DXF</strong> (utilizzati nel disegno tecnico e CAD) e <strong>WMF</strong> (Windows MetaFile).
+                            </p>
+                    </section>
+
+                    <section>
+                        <h3>La rasterizzazione (Rendering)</h3>
+                            <p>
+                                Per poter essere visualizzata su un monitor o stampata su carta, dispositivi che ragionano per punti,
+                                un'immagine vettoriale deve essere tradotta in una griglia di pixel. Questa operazione di conversione 
+                                da codifica matematica a codifica raster viene chiamata <strong>rasterizzazione</strong> o 
+                                <strong>rendering</strong>, ed è un processo immediato (mentre il passaggio inverso, da raster a vettoriale, 
+                                è molto più complesso e approssimativo).
+                            </p>
+                    </section>   
+            </article>
+        </main>
+		<footer>
+			<p>
+				TPSIT
+			</p>
+			<p>
+				Realizzato dalla class 3BI a.s. 2026-2027
+			</p>
+			<p>
+				ITIS "Leonardo da Vinci" di Carpi (MO)
+			</p>
+		</footer>
+    </body>
+</html>
