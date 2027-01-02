@@ -1,0 +1,222 @@
+/* ===== Pagine di approfondimento (Virgola fissa) ===== */
+.vf-sezione {
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.vf-sezione:last-of-type {
+  border-bottom: none;
+  margin-bottom: 16px;
+  padding-bottom: 0;
+}
+
+.vf-sezione h3 {
+  color: #000066;
+  font-size: 20px;
+  margin: 0 0 10px 0;
+}
+
+.vf-sezione p {
+  color: #334155;
+  line-height: 1.5;
+  margin: 0 0 10px 0;
+}
+
+.vf-sezione p:last-child {
+  margin-bottom: 0;
+}
+
+.vf-lista {
+  margin: 0;
+  padding-left: 20px;
+  color: #334155;
+}
+
+.vf-lista li {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.vf-lista li:last-child {
+  margin-bottom: 0;
+}
+
+/* Schema visivo segno / parte intera / parte decimale */
+.schema-vf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.schema-box {
+  flex: 1;
+  min-width: 150px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #0099B8;
+  border-radius: 6px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.schema-box.segno {
+  border-top-color: #000066;
+}
+
+.schema-box strong {
+  display: block;
+  color: #000066;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.schema-box span {
+  display: block;
+  font-size: 13px;
+  color: #475569;
+}
+
+.schema-box .esempio-bit {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: bold;
+  color: #000066;
+}
+
+.schema-punto {
+  font-size: 30px;
+  font-weight: bold;
+  color: #000066;
+  line-height: 1;
+}
+
+.schema-didascalia {
+  margin-top: 10px !important;
+  font-size: 13px;
+  color: #475569;
+  text-align: center;
+}
+
+/* Due box affiancati con Flexbox */
+.griglia-due {
+  display: flex;
+  gap: 14px;
+}
+
+.griglia-due .box-vf {
+  flex: 1;
+  min-width: 0;
+}
+
+.box-vf {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid #64748b;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.box-vf:hover {
+  border-color: #000066;
+  background-color: #f1f5f9;
+}
+
+.box-vf h4 {
+  margin: 0 0 8px 0;
+  color: #000066;
+  font-size: 16px;
+}
+
+.box-vf ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.box-vf li {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
+.box-vf li:last-child {
+  margin-bottom: 0;
+}
+
+.box-vf code {
+  background-color: #e2e8f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+/* Tabella riassuntiva */
+.tabella-wrapper {
+  overflow-x: auto;
+}
+
+.tabella-vf {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+
+.tabella-vf thead th {
+  background-color: #000066;
+  color: #ffffff;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid #000066;
+}
+
+.tabella-vf td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.tabella-vf .sfondo {
+  background-color: #f1f5f9;
+  font-weight: bold;
+  width: 180px;
+}
+
+.tabella-vf .sfondo a {
+  color: #000066;
+  text-decoration: none;
+}
+
+.tabella-vf .sfondo a:hover {
+  text-decoration: underline;
+}
+
+.tabella-vf .voce {
+  font-weight: bold;
+  color: #030340;
+  width: 150px;
+}
+
+/* Link di ritorno alla home */
+.torna-home {
+  display: inline-block;
+  margin-top: 8px;
+  color: #0099B8;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.torna-home:hover {
+  text-decoration: underline;
+}

@@ -2,20 +2,21 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>Sistemi di comunicazione</title>
-  <link rel="stylesheet" href="..\style.css">
+  <title>Virgola fissa (Fixed Point) - TPSIT</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="VIrgolaFIssa.css">
 </head>
 <body>
 
   <header>
-    <img src="logo.svg" alt="logo del sito">
-    <h1>Sistemi di comunicazione</h1>
+    <img src="../../logo.svg" alt="logo del sito">
+    <h1><a href="../../index.html">Tecnologie e Progettazione di Sistemi Informatici e di Telecomunicazioni</a></h1>
   </header>
 
   <nav>
     <ul class="menu">
       <li class="dropdown">
-        <a href="sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
+        <a href="../../sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">Modello sorgente-destinatario</a></li>
           <li><a href="#">Codici, interfacce e protocolli</a></li>
@@ -24,7 +25,7 @@
       </li>
 
       <li class="dropdown">
-        <a href="sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
+        <a href="../../sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">Sistema decimale e binario</a></li>
           <li><a href="#">Ottale ed esadecimale</a></li>
@@ -33,25 +34,26 @@
       </li>
 
       <li class="dropdown">
-        <a href="numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
+        <a href="../../numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
         <ul class="dropdown-content">
-          <li><a href="./sitotpsit.html">Virgola fissa (Fixed Point)</a></li>
+          <li><a href="./VirgolaFissa.html">Virgola fissa (Fixed Point)</a></li>
           <li><a href="#">Virgola mobile (IEEE 754)</a></li>
           <li><a href="#">Range dei valori e overflow</a></li>
         </ul>
       </li>
 
       <li class="dropdown">
-        <a href="rappresentazione_numeri.html">Rappresentazione dei numeri ▾</a>
+        <a href="../../Rappresentazione_numeri_relativi.html">Rappresentazione dei numeri relativi ▾</a>
         <ul class="dropdown-content">
-          <li><a href="#">Modulo e segno</a></li>
-          <li><a href="#">Complemento a 1 (Ca1)</a></li>
-          <li><a href="#">Complemento a 2 (Ca2)</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#Modulo_e_Segno">Modulo e segno</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#CA1">Complemento a 1</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#CA2">Complemento a 2</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#Eccesso">Eccesso alla 2n-1</a></li>
         </ul>
       </li>
 
       <li class="dropdown">
-        <a href="codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
+        <a href="../../codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">Codice BCD naturale</a></li>
           <li><a href="#">Codice AIKEN (2421)</a></li>
@@ -60,7 +62,7 @@
       </li>
 
       <li class="dropdown">
-        <a href="immagini.html">Immagini ▾</a>
+        <a href="../../immagini.html">Immagini ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">Raster</a></li>
           <li><a href="#">Vettoriali</a></li>
@@ -68,7 +70,7 @@
       </li>
 
       <li class="dropdown">
-        <a href="git.html">Git ▾</a>
+        <a href="../../git.html">Git ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">GitHub</a></li>
           <li><a href="#">Git</a></li>
@@ -79,76 +81,193 @@
   </nav>
 
   <main>
-    <main>
+    <section class="hero">
+      <h2>Virgola fissa (Fixed Point)</h2>
+      <p>
+        Ogni numero reale è somma di parte intera e parte frazionaria (<strong>N = I + F</strong>):
+        su un totale fissato di <strong>n bit</strong> (ad esempio 8 bit), si stabilisce a priori
+        dove cade la virgola.
+      </p>
+    </section>
 
-            <div class="scatola">
-              <div class="introduzione">
-                <h2>INTRODUZIONE</h2>
-                <p>
-                  Quando si lavora con i computer e l'elettronica digitale, gestire i numeri con la virgola non è sempre scontato. La virgola fissa risolve il problema nel modo più semplice e diretto possibile: si decide fin dall'inizio quanti bit dedicare alla parte intera e quanti a quella decimale, e quella posizione non cambia mai.
-                </p>
-                <p>
-                  A differenza della virgola mobile, che si adatta dinamicamente per coprire numeri enormi o minuscoli, questo approccio punta tutto sulla semplicità.
-              </p>
-                  Il risultato è un enorme vantaggio in termini di velocità e risparmio energetico, perché l'hardware fa molta meno fatica a fare i conti e mantiene sempre la stessa identica precisione. È il motivo per cui la virgola fissa è ancora oggi la scelta preferita nei sistemi embedded, nell'elaborazione di audio e video, e persino nella finanza, dove non ci si può permettere neanche un minimo errore sui centesimi.
-                </p>
-              </div>
+    <section class="vf-sezione" id="struttura">
+      <h3>Struttura e numeri reali</h3>
+      <div class="schema-vf">
+        <div class="schema-box">
+          <strong>Parte intera (I)</strong>
+          <span>n<sub>I</sub> bit a sinistra della virgola</span>
+          <span class="esempio-bit">es. 123 (o 1010<sub>2</sub>)</span>
+        </div>
+        <span class="schema-punto">,</span>
+        <div class="schema-box">
+          <strong>Parte frazionaria (F)</strong>
+          <span>n<sub>F</sub> bit a destra della virgola</span>
+          <span class="esempio-bit">es. 765 (o 110<sub>2</sub>)</span>
+        </div>
+      </div>
 
-            
-          </div>
+      <ul class="vf-lista" style="margin-top: 14px;">
+        <li><strong>Totale di n bit:</strong> puoi usarli tutti per la parte intera, tutti per la parte frazionaria oppure dividerli tra le due (<strong>n = n<sub>I</sub> + n<sub>F</sub></strong>).</li>
+        <li><strong>Continuo vs discreto:</strong> i numeri reali formano un insieme continuo e possono essere infiniti, mentre il computer ha un numero finito di bit (insieme discreto). Per questo i frazionari spesso non sono esatti ma hanno un <strong>errore di rappresentazione</strong>.</li>
+        <li><strong>Notazione posizionale:</strong> le cifre frazionarie hanno pesi associati alle potenze della base <em>b</em> con esponente negativo: <code>c<sub>n-1</sub>b<sup>n-1</sup> + … + c<sub>0</sub>b<sup>0</sup> + c<sub>-1</sub>b<sup>-1</sup> + c<sub>-2</sub>b<sup>-2</sup> + …</code></li>
+        <li><strong>Periodicità:</strong> i numeri irrazionali (√2, π) non sono finiti in nessuna base; un razionale periodico in base 10 può essere finito in un'altra base: <strong>1/3</strong> = (0,333…)<sub>10</sub> = <strong>(0,1)<sub>3</sub></strong> e <strong>8/7</strong> = (1,142857…)<sub>10</sub> = <strong>(1,1)<sub>7</sub></strong>.</li>
+      </ul>
+    </section>
 
-            <div class="linea"></div>
+    <section class="vf-sezione" id="conversioni">
+      <h3>Algoritmi di conversione</h3>
+      <div class="griglia-due">
+        <article class="box-vf">
+          <h4>Parte intera (base 10 → base b)</h4>
+          <ul>
+            <li><strong>1.</strong> Dividere la parte intera per la base <em>b</em>.</li>
+            <li><strong>2.</strong> Scrivere il resto della divisione.</li>
+            <li><strong>3.</strong> Se il quoziente &gt; 0, usarlo come nuovo numero e ripartire dal punto 1.</li>
+            <li><strong>4.</strong> Se il quoziente = 0, scrivere tutti i resti <strong>in ordine inverso</strong> (dal basso verso l'alto).</li>
+          </ul>
+        </article>
 
-            <h3 id="struttura">STRUTTURA</h3>
-            <p>
-                La struttura della virgola fissa divide una parola binaria di lunghezza fissa in un eventuale bit di segno, una parte intera e una parte frazionaria separate da un punto implicito. Il numero di bit assegnato a ciascun campo determina l'intervallo rappresentabile e la risoluzione costante del formato. 
-            </p>
+        <article class="box-vf">
+          <h4>Parte frazionaria (base 10 → base b)</h4>
+          <ul>
+            <li><strong>1.</strong> Moltiplicare la parte decimale per la base <em>b</em>.</li>
+            <li><strong>2.</strong> Scrivere la parte intera del prodotto.</li>
+            <li><strong>3.</strong> Continuare con la nuova parte frazionaria finché non scatta una condizione di terminazione.</li>
+            <li><strong>4.</strong> Scrivere tutte le parti intere ottenute <strong>nell'ordine calcolato</strong> (dall'alto verso il basso).</li>
+          </ul>
+        </article>
+      </div>
 
-            <h3 id="vantaggi">VANTAGGI E LIMITI</h3>
-                <ul>
-                    <li><h4>vantaggi</h4></li>
-                    <p>
-                        La virgola fissa offre prestazioni elevate e bassa latenza perché riutilizza unità aritmetiche intere semplici, riducendo area del silicio, consumo energetico e costi su hardware embedded o privo di FPU. Garantisce una risoluzione costante su tutto l'intervallo e un comportamento deterministico senza casi anomali come NaN o infiniti. 
-                    </p>
+      <article class="box-vf" style="margin-top: 14px;">
+        <h4>Quando fermarsi nella conversione della parte frazionaria</h4>
+        <ul>
+          <li><strong>Parte frazionaria = 0 (esatta):</strong> non c'è più nulla da moltiplicare.<br>
+            <em>Es.</em> <code>0,25<sub>10</sub></code> → <code>2 × 0,25 = 0 + 0,5</code> · <code>2 × 0,5 = 1 + 0,0</code> → stop: <strong>(0,01)<sub>2</sub></strong>.</li>
+          <li><strong>Parte frazionaria già vista (periodica):</strong> i passaggi si ripeterebbero all'infinito.<br>
+            <em>Es.</em> <code>0,2<sub>10</sub></code> → <code>2×0,2 = 0 + 0,4</code> · <code>2×0,4 = 0 + 0,8</code> · <code>2×0,8 = 1 + 0,6</code> · <code>2×0,6 = 1 + 0,2</code> (torna <code>0,2</code>) → stop: <strong>(0,00110011…)<sub>2</sub></strong>.</li>
+          <li><strong>Raggiunto il numero di cifre fissato (approssimazione):</strong> ti fermi dopo le n<sub>F</sub> cifre richieste, accettando un piccolo errore.<br>
+            <em>Es.</em> <code>0,234<sub>10</sub></code> con n<sub>F</sub> = 4 bit → ti fermi alla 4ª cifra: <strong>(0,0011)<sub>2</sub></strong> (= 0,1875<sub>10</sub>).</li>
+        </ul>
+      </article>
 
-                    <li><h4>limiti</h4></li>
-                    <p>
-                        I limiti della virgola fissa riguardano soprattutto la gamma dinamica ridotta, che espone facilmente a overflow e underflow quando i segnali variano molto. Richiede inoltre una progettazione attenta per scegliere la scala, riallineare i bit dopo le operazioni e prevenire perdite di   precisione.
-                    </p>
-                </ul>
+      <div class="griglia-due" style="margin-top: 14px;">
+        <article class="box-vf">
+          <h4>Esempio: 0,234<sub>10</sub> → base 2</h4>
+          <ul>
+            <li><code>2 × 0,234 = <strong>0</strong> + 0,468</code></li>
+            <li><code>2 × 0,468 = <strong>0</strong> + 0,936</code></li>
+            <li><code>2 × 0,936 = <strong>1</strong> + 0,872</code></li>
+            <li><code>2 × 0,872 = <strong>1</strong> + 0,744</code></li>
+            <li><code>2 × 0,744 = <strong>1</strong> + 0,488</code></li>
+            <li><code>2 × 0,488 = <strong>0</strong> + 0,976</code></li>
+            <li><code>2 × 0,976 = <strong>1</strong> + 0,952</code></li>
+            <li>Risultato: <strong>(0,0011101…)<sub>2</sub></strong></li>
+          </ul>
+        </article>
 
-                <table>
-                <tr>
-                    <td rowspan="3" class="sfondo"><a href="#struttura">STRUTTURA</a></td>
-                    <td>segno</td>
-                    <td>1=negativo ; 0=positivo</td>
-                </tr>
-                <tr>
-                    <td>parte intera</td>
-                    <td>parte alla sinistra della virgola / punto</td>
-                </tr>
-                <tr>
-                    <td>parte decimale</td>
-                    <td>parte a sinistra della virgola / punto</td>
-                </tr>
-                <tr>
-                    <td rowspan="2" class="sfondo"><a href="#vantaggi">VANTAGGI E LIMITI</a></td>
-                    <td>vantaggi</td>
-                    <td>Veloce, deterministica, basso consumo, hardware semplice e risoluzione costante (range dinamico limitato).</td>
-                </tr>
-                <tr>
-                    <td>limiti</td>
-                    <td>Range dinamico limitato, rischio di overflow e underflow, gestione manuale dello scaling e minore flessibilità di sviluppo.</td>
-                </tr>
-            </table>
+        <article class="box-vf">
+          <h4>Da binario a decimale</h4>
+          <ul>
+            <li>Si sommano le potenze di 2: <strong>positive</strong> per la parte intera e <strong>negative</strong> per quella frazionaria.</li>
+            <li><strong>Esempio</strong> <code>1010,110<sub>2</sub></code>:</li>
+            <li>Intera: <code>1·2³ + 1·2¹ = 8 + 2 = 10</code></li>
+            <li>Fraz.: <code>1·2⁻¹ + 1·2⁻² = 0,5 + 0,25 = 0,75</code></li>
+            <li>Risultato: <strong>10,75<sub>10</sub></strong></li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
+    <section class="vf-sezione" id="range">
+      <h3>Range dei valori</h3>
+      <div class="tabella-wrapper">
+        <table class="tabella-vf">
+          <thead>
+            <tr>
+              <th>Caso</th>
+              <th>Range [min ; max]</th>
+              <th>Esempio (8 bit)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="voce">Senza segno (n bit)</td>
+              <td>[ 0 ; 2<sup>n</sup> − 1 ]</td>
+              <td>[ 0 ; 255 ]</td>
+            </tr>
+            <tr>
+              <td class="voce">Con 1 bit di segno (n bit)</td>
+              <td>[ −(2<sup>n−1</sup> − 1) ; +(2<sup>n−1</sup> − 1) ]</td>
+              <td>[ −127 ; +127 ]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-                <div class="linea"></div>
-        </main>
+    <section class="vf-sezione" id="problematiche">
+      <h3>Limitazioni e confronto con la virgola mobile</h3>
+      <div class="griglia-due">
+        <article class="box-vf">
+          <h4>Spreco di bit</h4>
+          <ul>
+            <li><strong>Ferrari SF15-T</strong> (640 kg ≈ 2<sup>19</sup> g): servono <strong>20 bit</strong> interi; parte decimale inutilizzata.</li>
+            <li><strong>Molecola di CO<sub>2</sub></strong> (≈ 2<sup>−80</sup> g): servono <strong>80 bit</strong> frazionari; parte intera inutilizzata.</li>
+            <li><strong>Entrambi insieme:</strong> servono almeno <strong>100 bit</strong>, con molti bit inutilizzati o uguali a 0.</li>
+          </ul>
+        </article>
+
+        <article class="box-vf">
+          <h4>Quando non basta</h4>
+          <ul>
+            <li>Non rappresenta bene insieme numeri <strong>molto grandi</strong> (es. volume della Terra) e <strong>molto piccoli</strong> (es. peso di un atomo), né casi con range non noto a priori.</li>
+            <li><strong>Soluzione:</strong> usare la <strong>virgola mobile</strong>, passare alla virgola mobile, che copre un intervallo più ampio con lo stesso numero di bit.</li>
+            <li><strong>Virgola fissa:</strong> tiene fisse le cifre <strong>dopo la virgola</strong> (es. con 3 cifre: <code>0,001</code>).</li>
+            <li><strong>Virgola mobile:</strong> tiene fisse le cifre <strong>utili</strong>, senza contare gli zeri iniziali (es. con 3 cifre: <code>0,00123</code>).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="vf-sezione">
+      <h3>Tabella riassuntiva</h3>
+      <div class="tabella-wrapper">
+        <table class="tabella-vf">
+          <thead>
+            <tr>
+              <th>Argomento</th>
+              <th>In breve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="sfondo"><a href="#struttura">STRUTTURA</a></td>
+              <td>N = I + F su n bit totali (tutti interi, tutti frazionari oppure n = n<sub>I</sub> + n<sub>F</sub>); insieme discreto con possibile errore di rappresentazione.</td>
+            </tr>
+            <tr>
+              <td class="sfondo"><a href="#conversioni">CONVERSIONI</a></td>
+              <td>Interi: ÷b (resti dal basso). Frazionari: ×b (parti intere dall'alto) fino a 0, periodo o cifre fissate.</td>
+            </tr>
+            <tr>
+              <td class="sfondo"><a href="#range">RANGE</a></td>
+              <td>Senza segno: [ 0 ; 2<sup>n</sup> − 1 ] · Con 1 bit di segno: [ −(2<sup>n−1</sup> − 1) ; +(2<sup>n−1</sup> − 1) ].</td>
+            </tr>
+            <tr>
+              <td class="sfondo"><a href="#problematiche">LIMITAZIONI</a></td>
+              <td>Spreco di bit con grandezze molto diverse; inadatta se il range non è noto a priori (si usa la virgola mobile).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <a href="../../index.html" class="torna-home">← Torna alla pagina iniziale</a>
   </main>
 
   <footer>
-    <p>TPSIT – Sistemi di comunicazione realizzato da classe 3BI</p>
+    <p>TPSIT</p>
+    <p>Realizzato dalla classe 3BI a.s. 2026-2027</p>
+    <p>ITIS "Leonardo da Vinci" di Carpi (MO)</p>
   </footer>
 
 </body>
