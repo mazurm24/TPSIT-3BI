@@ -1,0 +1,104 @@
+/* Header */
+header {
+  background-color: #000066;
+  color: white;
+  padding: 30px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-bottom: 10px solid #0099B8;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+header img {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header h1 a {
+  font-size: 40px;
+  text-decoration: none;
+  color: white;
+}
+
+/* Menu di navigazione */
+nav {
+  background-color: white;
+  padding: 8px 5px;
+  border-radius: 8px;
+  border: 1px solid grey;
+  max-width: 1200px;
+  margin: 10px auto;
+  box-sizing: border-box;
+}
+
+nav ul.menu {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0px;
+}
+
+nav li.dropdown {
+  position: relative;
+}
+
+nav a {
+  display: block;
+  color: #030340;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;     /* prima era 11px */
+  padding: 8px 8px;    /* prima era 8px 5px */
+  border-radius: 4px;
+}
+
+nav li.dropdown:hover > a {
+  background-color: #00007D;
+  color: white;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  min-width: 200px;
+  border-radius: 6px;
+  border: 1px solid grey;
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  list-style-type: none;
+  padding: 4px 0;
+  margin: 0;
+  text-align: left;
+}
+
+.dropdown-content li a {
+  color: #030340;
+  font-weight: normal;
+  padding: 8px 12px;
+  border-radius: 0;
+}
+
+.dropdown-content li a:hover {
+  background-color: #00007D;
+  color: white;
+}
+
+nav li.dropdown:hover .dropdown-content {
+  display: block;
+}
