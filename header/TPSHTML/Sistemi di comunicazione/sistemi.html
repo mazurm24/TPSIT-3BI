@@ -2,29 +2,30 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title> TPSIT </title>
-  <link rel="stylesheet" href="style.css">
+  <title>I sistemi di comunicazione - TPSIT</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="sistemi.css">
 </head>
 <body>
 
   <header>
-    <img src="logo.svg" alt="logo del sito">
-    <h1><a href="index.html">Tecnologie e Progettazione di Sistemi Informatici e di Telecomunicazioni</a></h1>
+    <img src="../../logo.svg" alt="logo del sito">
+    <h1><a href="../../index.html">Tecnologie e Progettazione di Sistemi Informatici e di Telecomunicazioni</a></h1>
   </header>
 
   <nav>
     <ul class="menu">
       <li class="dropdown">
-        <a href="sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
+        <a href="../../sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
         <ul class="dropdown-content">
-          <li><a href="#">Modello sorgente-destinatario</a></li>
-          <li><a href="#">Codici, interfacce e protocolli</a></li>
-          <li><a href="#">Analogico, discreto e binario</a></li>
+          <li><a href="#modello">Modello sorgente-destinatario</a></li>
+          <li><a href="#codici">Codici, interfacce e protocolli</a></li>
+          <li><a href="#analogico">Analogico, discreto e binario</a></li>
         </ul>
       </li>
 
       <li class="dropdown">
-        <a href="sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
+        <a href="../../sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">Sistema decimale e binario</a></li>
           <li><a href="#">Ottale ed esadecimale</a></li>
@@ -33,26 +34,26 @@
       </li>
 
       <li class="dropdown">
-        <a href="numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
+        <a href="../../numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
         <ul class="dropdown-content">
-          <li><a href="./rappresentazione_dei_numeri/virgola_fissa/VirgolaFissa.html">Virgola fissa (Fixed Point)</a></li>
+          <li><a href="./VirgolaFissa.html">Virgola fissa (Fixed Point)</a></li>
           <li><a href="#">Virgola mobile (IEEE 754)</a></li>
           <li><a href="#">Range dei valori e overflow</a></li>
         </ul>
       </li>
 
       <li class="dropdown">
-        <a href="Rappresentazione_numeri_relativi.html">Rappresentazione dei numeri relativi ▾</a>
+        <a href="../../Rappresentazione_numeri_relativi.html">Rappresentazione dei numeri relativi ▾</a>
         <ul class="dropdown-content">
-          <li><a href="#Modulo_e_Segno">Modulo e segno</a></li>
-          <li><a href="#CA1">Complemento a 1</a></li>
-          <li><a href="#CA2">Complemento a 2</a></li>
-          <li><a href="#Eccesso">Eccesso alla 2n-1</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#Modulo_e_Segno">Modulo e segno</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#CA1">Complemento a 1</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#CA2">Complemento a 2</a></li>
+          <li><a href="../../Rappresentazione_numeri_relativi.html#Eccesso">Eccesso alla 2n-1</a></li>
         </ul>
       </li>
 
       <li class="dropdown">
-        <a href="codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
+        <a href="../../codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">Codice BCD naturale</a></li>
           <li><a href="#">Codice AIKEN (2421)</a></li>
@@ -61,7 +62,7 @@
       </li>
 
       <li class="dropdown">
-        <a href="immagini.html">Immagini ▾</a>
+        <a href="../../immagini.html">Immagini ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">Raster</a></li>
           <li><a href="#">Vettoriali</a></li>
@@ -69,7 +70,7 @@
       </li>
 
       <li class="dropdown">
-        <a href="git.html">Git ▾</a>
+        <a href="../../git.html">Git ▾</a>
         <ul class="dropdown-content">
           <li><a href="#">GitHub</a></li>
           <li><a href="#">Git</a></li>
@@ -80,20 +81,200 @@
   </nav>
 
   <main>
-   
+    <section class="hero">
+      <h2>I sistemi di comunicazione</h2>
+      <p>
+        Un sistema di comunicazione trasferisce informazioni da una <strong>sorgente</strong> a un <strong>destinatario</strong>.
+        È importante distinguere tra <strong>messaggio</strong> (l'oggetto dello scambio: testo, segno, suono, ecc.)
+        e <strong>segnale</strong> (l'emissione fisica delle informazioni nel tempo da parte della sorgente).
+      </p>
+    </section>
+
+    <section class="sc-sezione" id="modello">
+      <h3>1. Modello sorgente-destinatario</h3>
+      <div class="schema-sc">
+        <div class="schema-box">
+          <strong>Sorgente</strong>
+          <span>Formula il messaggio</span>
+          <span class="esempio-bit">Messaggio</span>
+        </div>
+        <span class="schema-freccia">→</span>
+        <div class="schema-box">
+          <strong>Trasmettitore</strong>
+          <span>Converte e invia</span>
+          <span class="esempio-bit">Segnale</span>
+        </div>
+        <span class="schema-freccia">→</span>
+        <div class="schema-box segno">
+          <strong>Canale di trasmissione</strong>
+          <span>Trasporta il segnale</span>
+          <span class="esempio-bit">+ Rumore</span>
+        </div>
+        <span class="schema-freccia">→</span>
+        <div class="schema-box">
+          <strong>Ricevitore</strong>
+          <span>Riceve e inoltra</span>
+          <span class="esempio-bit">Segnale</span>
+        </div>
+        <span class="schema-freccia">→</span>
+        <div class="schema-box">
+          <strong>Destinatario</strong>
+          <span>Riceve il messaggio finale</span>
+          <span class="esempio-bit">Messaggio</span>
+        </div>
+      </div>
+
+      <ul class="sc-lista" style="margin-top: 14px;">
+        <li><strong>Sorgente:</strong> formula il messaggio da trasmettere.</li>
+        <li><strong>Trasmettitore:</strong> converte e invia i segnali del messaggio sul canale.</li>
+        <li><strong>Canale di trasmissione:</strong> trasporta fisicamente il segnale (es. cavo, Wi-Fi, connessione Internet).</li>
+        <li><strong>Rumore:</strong> disturbo sempre presente sul canale che può alterare o distorcere il messaggio.</li>
+        <li><strong>Ricevitore:</strong> riceve il segnale compatibile e lo inoltra al destinatario.</li>
+        <li><strong>Destinatario:</strong> riceve il messaggio finale.</li>
+      </ul>
+    </section>
+
+    <section class="sc-sezione" id="codici">
+      <h3>2. Codici, interfacce e protocolli</h3>
+      <div class="griglia-due">
+        <article class="box-sc">
+          <h4>Codice</h4>
+          <ul>
+            <li>Insieme di simboli (alfabeto) e regole per aggregarli e trasformare il messaggio in un segnale adatto al canale (es. alfabeto Morse).</li>
+          </ul>
+        </article>
+
+        <article class="box-sc">
+          <h4>Interfaccia</h4>
+          <ul>
+            <li>Elemento che consente a due interlocutori di comunicare.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="box-sc" style="margin-top: 14px;">
+        <h4>Protocollo</h4>
+        <ul>
+          <li>Insieme di regole condivise che permette e governa la comunicazione.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="sc-sezione" id="analogico">
+      <h3>3. Analogico, discreto e binario</h3>
+      <p>
+        Un sistema è un insieme di parti connesse per svolgere una funzione. In base alla natura dei dati elaborati si distingue tra:
+      </p>
+      <div class="tabella-wrapper" style="margin-top: 10px;">
+        <table class="tabella-sc">
+          <thead>
+            <tr>
+              <th>Tipo di sistema</th>
+              <th>Caratteristica principale</th>
+              <th>Esempio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="voce">Analogico (continuo)</td>
+              <td>Assume tutti gli infiniti valori possibili in un intervallo.</td>
+              <td>Orologio a lancette; grandezze fisiche in natura</td>
+            </tr>
+            <tr>
+              <td class="voce">Discreto</td>
+              <td>Assume solo alcuni valori distinti in un intervallo.</td>
+              <td>Orologio digitale</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="box-sc" style="margin-top: 14px;">
+        <h4>Conversione: campionamento, quantizzazione e A/D-D/A</h4>
+        <ul>
+          <li><strong>Catena:</strong> <code>Segnali analogici → [Convertitore A/D] → [Elaborazione dati binari] → [Convertitore D/A] → Segnali analogici</code></li>
+          <li><strong>1. Campionamento:</strong> prelievo del valore del segnale analogico in istanti di tempo discreti; mantenendo il valore si ottiene un segnale "a gradini".</li>
+          <li><strong>2. Quantizzazione:</strong> conversione del segnale campionato in valori discreti pronti da codificare.</li>
+        </ul>
+      </article>
+
+      <p style="margin-top: 14px;">
+        <strong>Digitale vs binario:</strong> i due termini non sono sinonimi: <strong>digitale</strong> indica un sistema discreto (valori non continui),
+        mentre <strong>binario</strong> indica una codifica con alfabeto di due simboli (<code>A = {0, 1}</code> detti bit).
+        Un sistema può essere digitale senza essere binario (es. più livelli discreti), ma nei computer si usa quasi sempre il digitale binario
+        perché due stati netti (carica, polarizzazione, corrente, luce) sono più resistenti al rumore.
+      </p>
+
+      <div class="tabella-wrapper" style="margin-top: 10px;">
+        <table class="tabella-sc">
+          <thead>
+            <tr>
+              <th>Unità</th>
+              <th>Dimensione</th>
+              <th>Informazioni / combinazioni possibili</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="voce">Bit</td>
+              <td>1 bit</td>
+              <td>2 informazioni (0, 1)</td>
+            </tr>
+            <tr>
+              <td class="voce">Nibble</td>
+              <td>4 bit</td>
+              <td>2<sup>4</sup> = 16 combinazioni</td>
+            </tr>
+            <tr>
+              <td class="voce">Byte</td>
+              <td>8 bit</td>
+              <td>2<sup>8</sup> = 256 combinazioni</td>
+            </tr>
+            <tr>
+              <td class="voce">Generico</td>
+              <td>n bit</td>
+              <td>2<sup>n</sup> combinazioni (es. 3 bit: 8 combinazioni, da 000 a 111)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sc-sezione">
+      <h3>Tabella riassuntiva</h3>
+      <div class="tabella-wrapper">
+        <table class="tabella-sc">
+          <thead>
+            <tr>
+              <th>Argomento</th>
+              <th>In breve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="sfondo"><a href="#modello">MODELLO</a></td>
+              <td>Sorgente → Trasmettitore → Canale (con rumore) → Ricevitore → Destinatario; distinzione tra messaggio e segnale.</td>
+            </tr>
+            <tr>
+              <td class="sfondo"><a href="#codici">CODICI E REGOLE</a></td>
+              <td>Codice (alfabeto e regole), interfaccia (permette la comunicazione tra due interlocutori) e protocollo (regole condivise).</td>
+            </tr>
+            <tr>
+              <td class="sfondo"><a href="#analogico">ANALOGICO / BINARIO</a></td>
+              <td>Sistemi analogici (continui) vs discreti; conversione A/D (campionamento e quantizzazione) e unità bit, nibble, byte.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <a href="../../index.html" class="torna-home">← Torna alla pagina iniziale</a>
   </main>
 
   <footer>
-       <p>
-		  TPSIT
-	  </p>
-    <p>
-		  Realizzato dalla class 3BI a.s. 2026-2027
-	  </p>
-
-    <p>
-		  ITIS "Leonardo da Vinci" di Carpi (MO)
-    </p>
+    <p>TPSIT</p>
+    <p>Realizzato dalla classe 3BI a.s. 2026-2027</p>
+    <p>ITIS "Leonardo da Vinci" di Carpi (MO)</p>
   </footer>
 
 </body>
