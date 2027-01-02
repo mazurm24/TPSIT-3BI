@@ -15,7 +15,7 @@ header {
   justify-content: center;
   gap: 20px;
   border-bottom: 10px solid #0099B8;
-  max-width: 1300px;
+  max-width: 1200px;
   margin: 0 auto;
   box-sizing: border-box;
 }
@@ -25,10 +25,11 @@ header img {
   height: 90px;
   border-radius: 8px;
 }
-
-header h1 {
+header h1 a {
   margin: 0;
   font-size: 40px;
+  text-decoration: none;
+  color: white;
 }
 
 nav {
@@ -60,8 +61,8 @@ nav a {
   color: #030340;
   text-decoration: none;
   font-weight: bold;
-  font-size: 13px;
-  padding: 8px 10px;
+  font-size: 12px;
+  padding: 8px 6px;
   border-radius: 4px;
 }
 
