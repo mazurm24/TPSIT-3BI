@@ -102,3 +102,24 @@ nav li.dropdown:hover > a {
 nav li.dropdown:hover .dropdown-content {
   display: block;
 }
+
+/* Footer (righe centrate una sotto l'altra) */
+footer {
+  background-color: #000066;
+  color: #ffffff;
+  padding: 26px 20px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  border-top: 10px solid #0099B8;
+  max-width: 1200px;
+  margin: 24px auto 0 auto;
+  box-sizing: border-box;
+}
+
+footer p {
+  margin: 0;
+}
