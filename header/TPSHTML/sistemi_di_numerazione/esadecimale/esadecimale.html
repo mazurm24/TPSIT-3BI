@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title> TPSIT </title>
+  <link rel="stylesheet" href="esadecimale.css">
+</head>
+<body>
+
+  <header>
+    <img src="logo.svg" alt="logo del sito">
+    <h1><a href="index.html">Tecnologie e Progettazione di Sistemi Informatici e di Telecomunicazioni</a></h1>
+  </header>
+
+  <nav>
+    <ul class="menu">
+      <li class="dropdown">
+        <a href="sistemi_di_comunicazione.html">Sistemi di comunicazione ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Modello sorgente-destinatario</a></li>
+          <li><a href="#">Codici, interfacce e protocolli</a></li>
+          <li><a href="#">Analogico, discreto e binario</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="sistemi_di_numerazione.html">Sistemi di numerazione ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Sistema decimale e binario</a></li>
+          <li><a href="#">Ottale ed esadecimale</a></li>
+          <li><a href="#">Conversioni di base</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="numeri_razionali.html">Rappresentazione numeri razionali ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="./rappresentazione_dei_numeri/virgola_fissa/sitotpsit.html">Virgola fissa (Fixed Point)</a></li>
+          <li><a href="#">Virgola mobile (IEEE 754)</a></li>
+          <li><a href="#">Range dei valori e overflow</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="Rappresentazione_numeri_relativi.html">Rappresentazione dei numeri relativi ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#Modulo_e_Segno">Modulo e segno</a></li>
+          <li><a href="#CA1">Complemento a 1</a></li>
+          <li><a href="#CA2">Complemento a 2</a></li>
+          <li><a href="#Eccesso">Eccesso alla 2n-1</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="codici_bcd_aiken.html">Codici BCD e Aiken ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Codice BCD naturale</a></li>
+          <li><a href="#">Codice AIKEN (2421)</a></li>
+          <li><a href="#">Proprietà autocomplementante</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="immagini.html">Immagini ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Raster</a></li>
+          <li><a href="#">Vettoriali</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="git.html">Git ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Git</a></li>
+          <li><a href="#">Git Bash</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h2>Cos'è il Sistema Esadecimale?</h2>
+		<p>
+			Il Sistema Esadecimale è un sistema di numerazione che utilizza un alfabeto di 16 simboli. Parte da 0 a 9 e dopo il 9 si prosegue con le prime 6 lettere maiuscole dell'alfabeto.
+		</p>
+		<p>A<sub>16</sub> = {0 , 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , A , B , C , D , E , F}</p>
+		<table>
+			<caption>Tabella di corrispondenza tra Esadecimale e Binario</caption>
+			<thead>
+				<tr>
+					<th>Esadecimale</th>
+					<th>Binario</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>0000</td>
+					<td>0</td>
+				</tr>
+				<tr>
+					<td>0001</td>
+					<td>1</td>
+				</tr>
+				<tr>
+					<td>0010</td>
+					<td>2</td>
+				</tr>
+				<tr>
+					<td>0011</td>
+					<td>3</td>
+				</tr>
+				<tr>
+					<td>0100</td>
+					<td>4</td>
+				</tr>
+				<tr>
+					<td>0101</td>
+					<td>5</td>
+				</tr>
+				<tr>
+					<td>0110</td>
+					<td>6</td>
+				</tr>
+				<tr>
+					<td>0111</td>
+					<td>7</td>
+				</tr>
+				<tr>
+					<td>1000</td>
+					<td>8</td>
+				</tr>
+				<tr>
+					<td>1001</td>
+					<td>9</td>
+				</tr>
+				<tr>
+					<td>1010</td>
+					<td>A</td>
+				</tr>
+				<tr>
+					<td>1011</td>
+					<td>B</td>
+				</tr>
+				<tr>
+					<td>1100</td>
+					<td>C</td>
+				</tr>
+				<tr>
+					<td>1101</td>
+					<td>D</td>
+				</tr>
+				<tr>
+					<td>1110</td>
+					<td>E</td>
+				</tr>
+				<tr>
+					<td>1111</td>
+					<td>F</td>
+				</tr>
+			</tbody>
+		</table>
+    </section>
+  </main>
+
+  <footer>
+    <p>TPSIT</p>
+    <p>Realizzato dalla class 3BI a.s. 2026-2027</p>
+    <p>ITIS "Leonardo da Vinci" di Carpi (MO)</p>
+  </footer>
+
+</body>
+</html>
