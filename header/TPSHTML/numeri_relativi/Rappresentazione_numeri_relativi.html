@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rappresentazione dei numeri relativi</title>
+    <link rel="stylesheet" href="styleH.css" />
+  </head>
+  <body>
+    <header>
+	  <img src="logo.svg" alt="logo del sito" />
+      <h1>Rappresentazione dei numeri relativi</h1>
+    </header>
+
+    <nav>
+      <ul class="menu">
+        <li class="dropdown">
+          <a href="#">Sistemi di comunicazione ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Sistemi di numerazione ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Rappresentazione dei numeri relativi ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#Modulo_e_Segno">Modulo e Segno</a></li>
+            <li><a href="#CA1">Complemento a 1</a></li>
+            <li><a href="#CA2">Complemento a 2</a></li>
+            <li><a href="#Eccesso">Eccesso alla 2n-1</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Rappresetazione dei numeri ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#">Virgola fissa (Fixed Point)</a></li>
+            <li><a href="#">Virgola mobile (IEEE 754)</a></li>
+            <li><a href="#">Range dei valori e overflow</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Codici BCD e Aiken ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#">Codice BCD naturale</a></li>
+            <li><a href="#">Codice AIKEN (2421)</a></li>
+            <li><a href="#">Proprietà autocomplementante</a></li>
+          </ul>
+        </li>
+		  <li class="dropdown">
+        <a href="immagini.html">Immagini ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Raster</a></li>
+          <li><a href="#">Vettoriali</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="git.html">Git ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Git</a></li>
+          <li><a href="#">Git Bash</a></li>
+        </ul>
+	  </li>
+      </ul>
+    </nav>
+    <main>
+      <div class="intro-container">
+        <section class="sezioni intro">
+          <h2>
+            In informatica, i numeri relativi si rappresentano su n bit tramite quattro codifiche principali
+            — Modulo e Segno, Complemento a 1, Complemento a 2 ed eccesso alla 2n-1.
+          </h2>
+        </section>
+        <div class="intro-immagine">
+          <img src="Numeri.jpg" alt="Numeri binari">
+        </div>
+      </div>
+      <div class="teoria-container">
+        <section id="Modulo_e_Segno" class="sezioni teoria">
+          <h2 class="bottom">Modulo e Segno</h2>
+          <p>
+            È la rappresentazione più intuitiva per gli esseri umani. Il bit più
+            significativo (quello più a sinistra) indica il segno (0 = positivo,
+            1 = negativo); gli altri n-1 bit indicano il valore assoluto
+            (modulo).
+          </p>
+		  <p>
+            Per rendere negativo un numero positivo basta invertire il suo primo
+            bit di segno, 0 diventa 1.
+		  </p>
+          <p>
+			  I difetti principali sono:
+		  </p>
+          <ul>
+            <li>
+              <strong>Doppio zero</strong>: esistono due rappresentazioni dello
+              zero, cioè +0 e −0.
+            </li>
+            <li>
+              <strong>Operazioni complicate</strong>: le operazioni aritmetiche,
+              soprattutto addizione e sottrazione, sono più difficili da
+              eseguire.
+            </li>
+            <li>
+              <strong>Hardware più complesso</strong>: servono circuiti
+              aggiuntivi per gestire il segno e il valore assoluto.
+            </li>
+          </ul>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+		  <p>
+			  Un esempio facile: +5 e -5
+		  </p>
+          <ul>
+            <li>
+              +5: <span class="evidenzia-verde">0</span>0000101
+            </li>
+            <li>
+              -5: <span class="evidenzia-rosso">1</span>0000101
+            </li>
+          </ul>
+          <p>
+			  Il primo bit indica il segno: 0 = positivo e 1 = negativo.
+		  </p>
+          <p>
+			  Secondo esempio:
+		  </p>
+          <ul>
+            <li>
+              +12: <span class="evidenzia-verde">0</span>0001100
+            </li>
+            <li>
+              -12: <span class="evidenzia-rosso">1</span>0001100
+            </li>
+		  </ul>
+		  <p class="left">
+			  <strong>Da ricordare</strong>: nel Modulo e Segno il primo bit indica il segno, mentre i restanti bit indicano il valore assoluto del numero.
+		  </p>
+        </section>
+      </div>
+      <div class="teoria-container">
+        <section id="CA1" class="sezioni teoria">
+          <h2 class="bottom">Complemento a 1</h2>
+          <p>
+		     È un metodo di rappresentazione usato per i <strong>numeri binari con segno</strong> (positivi e negativi).
+		  </p>
+		      <p>
+			      Per rendere negativo un numero positivo, basta <strong>invertire</strong> tutti i suoi bit (ogni 0 diventa 1 e viceversa). Il bit più a sinistra(<i>MSB</i>) indica il segno (0 = positivo, 1 = negativo).
+		      </p>
+		      <p>
+		      	I <b>difetti principali</b> sono due:
+		      </p>
+		      <ul>
+			      <li>
+			      	<strong>Il doppio zero</strong>: Lo zero ha due rappresentazioni diverse (+0 e -0), costringendo il processore a controlli extra.
+		      	</li>
+		      	<li>
+			      	<strong>Il riporto circolare</strong>: Nelle somme, se un bit "trabocca" a sinistra, non si scarta ma va nuovamente sommato alla prima cifra a destra, complicando i circuiti hardware.
+		      	</li>
+		      </ul>
+		      <p>
+		      	Per la presenza di questi difetti, il <strong>CA1</strong> non è quasi mai utilizzato ed è stato sostituito con il <strong>complemento a due</strong>, che è nettamente migliore e non riscontra questi problemi.
+		      </p>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+          <p>
+		      	Cominciamo con un esempio semplice:
+		      </p>
+		      <ul>
+		      	<li>
+		      		Per rappresentare <strong>+3</strong> in binario (4 bit) si scrive -> <i>0011</i>.
+		      	</li>
+		      	<li>
+		      		Per ottenere <strong>-3</strong>, invertiamo tutti i bit: diventa -> <i>1100</i>.
+	      		</li>
+	    	  </ul>
+	    	  <p>
+	      		In questo caso si può notare che il primo bit a sinistra indica il <b>segno</b> (1 = negativo).
+	    	  </p>
+	    	  <p>
+		      	Ora facciamo un caso con uno dei due problemi:
+		      </p>
+		      <ul>
+		      	<li>
+		      		<strong>+0</strong> si scrive con tutti zeri: <i>0000</i>.
+			      </li>
+		      	<li>
+		      		Se invertiamo i bit per fare <strong>-0</strong>, otteniamo tutti uno: <i>1111</i>.
+		      	</li>
+		      </ul>
+		      <p>
+		      	Nel computer, avere due codici diversi per la stessa cosa è un difetto perché costringe la macchina a controllare sempre entrambi.
+		      </p>
+        </section>
+      </div>
+      <div class="teoria-container">
+        <section id="CA2" class="sezioni teoria">
+          <h2 class="bottom">Complemento a 2</h2>
+		  <p>
+			È lo <b>standard</b> usato oggi da tutti i computer moderni per rappresentare i numeri binari positivi e negativi. Ma come funziona?
+		  </p>
+		  <ul>
+			<li>
+				Si invertono tutti i bit (come nel CA1)
+			</li>
+			<li>
+				Si aggiunge <strong>+1</strong> al risultato. Il bit più a sinistra indica sempre il segno
+			</li>
+		  </ul>
+		  <p>
+			Perché è migliore del CA1?
+		  </p>
+		  <ul>
+			<li>
+				<strong>Un solo zero</strong>: Elimina definitivamente il problema del -0
+			</li>
+			<li>
+				<strong>Somme dirette e veloci</strong>: Nelle addizioni, se un bit va in overflow fuori a sinistra, si scarta semplicemente
+			</li>
+		  </ul>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+		  <p>
+			Proviamo a fare <strong>-3<sub>(10)</sub></strong>:
+		  </p>
+		  <ul>
+			<li>
+				Convertiamo <b>+3</b>: <i>0011<sub>(2)</sub></i>
+			</li>
+			<li>
+				<b>Invertiamo</b> i bit: <i>1100<sub>(2)</sub></i>
+			</li>
+			<li>
+				<strong>Aggiungiamo</strong> 1: 1100 + 1 = <i>1101<sub>(2)</sub></i>
+			</li>
+		  </ul>
+		  <p>
+			Ora proviamo il caso del doppio 0
+		  </p>
+		  <ul>
+			<li>
+				Invertiamo i bit: <i>1111<sub>(2)</sub></i>
+			</li>
+			<li>
+				Aggiungiamo 1: 1111 + 1 = <i><mark>1</mark>0000<sub>(2)</sub></i>
+			</li>
+		  </ul>
+		  <p>
+			L'1 che avanza a sinistra <strong>si butta via</strong>! Risultato: 0<sub>(10)</sub> = 0000<sub>(2)</sub>
+		  </p>
+        </section>
+      </div>
+      <div class="teoria-container">
+        <section id="Eccesso" class="sezioni teoria">
+          <h2 class="bottom">Eccesso alla 2<sup>n-1</sup></h2>
+		  <p>
+            La rappresentazione in eccesso alla 2<sup>n-1</sup> è un metodo utilizzato per rappresentare numeri positivi e negativi in binario.
+            A differenza del Modulo e Segno, non utilizza un bit dedicato al segno, ma aggiunge un valore fisso, chiamato eccesso o bias, al
+            numero originale.
+          </p>
+          <p>
+            Per ottenere la rappresentazione binaria, bisogna sommare al numero originale il valore dell'eccesso, calcolato con la formula 2ⁿ⁻¹,
+            dove n indica il numero di bit utilizzati. Successivamente, il risultato della somma viene convertito in binario.
+          </p>
+          <p>
+			  <strong>Vantaggi</strong>:
+		  </p>
+          <ul>
+            <li>
+				Non esistono due rappresentazioni dello zero.
+			</li>
+            <li>
+				Non serve un bit dedicato al segno.
+			</li>
+            <li>
+                La rappresentazione è semplice da utilizzare per alcuni confronti
+                numerici.
+            </li>
+		  </ul>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+		  <p>
+            <span class="grassetto">Primo esempio</span>: rappresentare +5
+          </p>
+          <ul>
+            <li>
+                Si somma 5 + 128 = 133.
+            </li>
+            <li>
+              Convertendo 133 in binario si ottiene
+              <span class="evidenzia-grigio">10000101</span>.
+            </li>
+          </ul>
+          <p>
+            <span class="grassetto">Secondo esempio</span>: rappresentare −5
+          </p>
+          <ul>
+            <li>
+				Si somma −5 + 128 = 123.
+			</li>
+            <li>
+                Convertendo 123 in binario si ottiene <span class="evidenzia-grigio">01111011</span>.
+            </li>
+		  </ul>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p>
+		  TPSIT
+	  </p>
+      <p>
+		  Realizzato dalla class 3BI a.s. 2026-2027
+	  </p>
+      <p>
+		  ITIS "Leonardo da Vinci" di Carpi (MO)
+	  </p>
+    </footer>
+  </body>
+</html><!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rappresentazione dei numeri relativi</title>
+    <link rel="stylesheet" href="styleH.css" />
+  </head>
+  <body>
+    <header>
+	  <img src="logo.svg" alt="logo del sito" />
+      <h1>Rappresentazione dei numeri relativi</h1>
+    </header>
+
+    <nav>
+      <ul class="menu">
+        <li class="dropdown">
+          <a href="#">Sistemi di comunicazione ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Sistemi di numerazione ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+            <li><a href="#"></a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Rappresentazione dei numeri relativi ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#Modulo_e_Segno">Modulo e Segno</a></li>
+            <li><a href="#CA1">Complemento a 1</a></li>
+            <li><a href="#CA2">Complemento a 2</a></li>
+            <li><a href="#Eccesso">Eccesso alla 2n-1</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Rappresetazione dei numeri ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#">Virgola fissa (Fixed Point)</a></li>
+            <li><a href="#">Virgola mobile (IEEE 754)</a></li>
+            <li><a href="#">Range dei valori e overflow</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#">Codici BCD e Aiken ▾</a>
+          <ul class="dropdown-content">
+            <li><a href="#">Codice BCD naturale</a></li>
+            <li><a href="#">Codice AIKEN (2421)</a></li>
+            <li><a href="#">Proprietà autocomplementante</a></li>
+          </ul>
+        </li>
+		  <li class="dropdown">
+        <a href="immagini.html">Immagini ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">Raster</a></li>
+          <li><a href="#">Vettoriali</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="git.html">Git ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Git</a></li>
+          <li><a href="#">Git Bash</a></li>
+        </ul>
+	  </li>
+      </ul>
+    </nav>
+    <main>
+      <div class="intro-container">
+        <section class="sezioni intro">
+          <h2>
+            In informatica, i numeri relativi si rappresentano su n bit tramite quattro codifiche principali
+            — Modulo e Segno, Complemento a 1, Complemento a 2 ed eccesso alla 2n-1.
+          </h2>
+        </section>
+        <div class="intro-immagine">
+          <img src="Numeri.jpg" alt="Numeri binari">
+        </div>
+      </div>
+      <div class="teoria-container">
+        <section id="Modulo_e_Segno" class="sezioni teoria">
+          <h2 class="bottom">Modulo e Segno</h2>
+          <p>
+            È la rappresentazione più intuitiva per gli esseri umani. Il bit più
+            significativo (quello più a sinistra) indica il segno (0 = positivo,
+            1 = negativo); gli altri n-1 bit indicano il valore assoluto
+            (modulo).
+          </p>
+		  <p>
+            Per rendere negativo un numero positivo basta invertire il suo primo
+            bit di segno, 0 diventa 1.
+		  </p>
+          <p>
+			  I difetti principali sono:
+		  </p>
+          <ul>
+            <li>
+              <strong>Doppio zero</strong>: esistono due rappresentazioni dello
+              zero, cioè +0 e −0.
+            </li>
+            <li>
+              <strong>Operazioni complicate</strong>: le operazioni aritmetiche,
+              soprattutto addizione e sottrazione, sono più difficili da
+              eseguire.
+            </li>
+            <li>
+              <strong>Hardware più complesso</strong>: servono circuiti
+              aggiuntivi per gestire il segno e il valore assoluto.
+            </li>
+          </ul>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+		  <p>
+			  Un esempio facile: +5 e -5
+		  </p>
+          <ul>
+            <li>
+              +5: <span class="evidenzia-verde">0</span>0000101
+            </li>
+            <li>
+              -5: <span class="evidenzia-rosso">1</span>0000101
+            </li>
+          </ul>
+          <p>
+			  Il primo bit indica il segno: 0 = positivo e 1 = negativo.
+		  </p>
+          <p>
+			  Secondo esempio:
+		  </p>
+          <ul>
+            <li>
+              +12: <span class="evidenzia-verde">0</span>0001100
+            </li>
+            <li>
+              -12: <span class="evidenzia-rosso">1</span>0001100
+            </li>
+		  </ul>
+		  <p class="left">
+			  <strong>Da ricordare</strong>: nel Modulo e Segno il primo bit indica il segno, mentre i restanti bit indicano il valore assoluto del numero.
+		  </p>
+        </section>
+      </div>
+      <div class="teoria-container">
+        <section id="CA1" class="sezioni teoria">
+          <h2 class="bottom">Complemento a 1</h2>
+          <p>
+		     È un metodo di rappresentazione usato per i <strong>numeri binari con segno</strong> (positivi e negativi).
+		  </p>
+		      <p>
+			      Per rendere negativo un numero positivo, basta <strong>invertire</strong> tutti i suoi bit (ogni 0 diventa 1 e viceversa). Il bit più a sinistra(<i>MSB</i>) indica il segno (0 = positivo, 1 = negativo).
+		      </p>
+		      <p>
+		      	I <b>difetti principali</b> sono due:
+		      </p>
+		      <ul>
+			      <li>
+			      	<strong>Il doppio zero</strong>: Lo zero ha due rappresentazioni diverse (+0 e -0), costringendo il processore a controlli extra.
+		      	</li>
+		      	<li>
+			      	<strong>Il riporto circolare</strong>: Nelle somme, se un bit "trabocca" a sinistra, non si scarta ma va nuovamente sommato alla prima cifra a destra, complicando i circuiti hardware.
+		      	</li>
+		      </ul>
+		      <p>
+		      	Per la presenza di questi difetti, il <strong>CA1</strong> non è quasi mai utilizzato ed è stato sostituito con il <strong>complemento a due</strong>, che è nettamente migliore e non riscontra questi problemi.
+		      </p>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+          <p>
+		      	Cominciamo con un esempio semplice:
+		      </p>
+		      <ul>
+		      	<li>
+		      		Per rappresentare <strong>+3</strong> in binario (4 bit) si scrive -> <i>0011</i>.
+		      	</li>
+		      	<li>
+		      		Per ottenere <strong>-3</strong>, invertiamo tutti i bit: diventa -> <i>1100</i>.
+	      		</li>
+	    	  </ul>
+	    	  <p>
+	      		In questo caso si può notare che il primo bit a sinistra indica il <b>segno</b> (1 = negativo).
+	    	  </p>
+	    	  <p>
+		      	Ora facciamo un caso con uno dei due problemi:
+		      </p>
+		      <ul>
+		      	<li>
+		      		<strong>+0</strong> si scrive con tutti zeri: <i>0000</i>.
+			      </li>
+		      	<li>
+		      		Se invertiamo i bit per fare <strong>-0</strong>, otteniamo tutti uno: <i>1111</i>.
+		      	</li>
+		      </ul>
+		      <p>
+		      	Nel computer, avere due codici diversi per la stessa cosa è un difetto perché costringe la macchina a controllare sempre entrambi.
+		      </p>
+        </section>
+      </div>
+      <div class="teoria-container">
+        <section id="CA2" class="sezioni teoria">
+          <h2 class="bottom">Complemento a 2</h2>
+		  <p>
+			È lo <b>standard</b> usato oggi da tutti i computer moderni per rappresentare i numeri binari positivi e negativi. Ma come funziona?
+		  </p>
+		  <ul>
+			<li>
+				Si invertono tutti i bit (come nel CA1)
+			</li>
+			<li>
+				Si aggiunge <strong>+1</strong> al risultato. Il bit più a sinistra indica sempre il segno
+			</li>
+		  </ul>
+		  <p>
+			Perché è migliore del CA1?
+		  </p>
+		  <ul>
+			<li>
+				<strong>Un solo zero</strong>: Elimina definitivamente il problema del -0
+			</li>
+			<li>
+				<strong>Somme dirette e veloci</strong>: Nelle addizioni, se un bit va in overflow fuori a sinistra, si scarta semplicemente
+			</li>
+		  </ul>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+		  <p>
+			Proviamo a fare <strong>-3<sub>(10)</sub></strong>:
+		  </p>
+		  <ul>
+			<li>
+				Convertiamo <b>+3</b>: <i>0011<sub>(2)</sub></i>
+			</li>
+			<li>
+				<b>Invertiamo</b> i bit: <i>1100<sub>(2)</sub></i>
+			</li>
+			<li>
+				<strong>Aggiungiamo</strong> 1: 1100 + 1 = <i>1101<sub>(2)</sub></i>
+			</li>
+		  </ul>
+		  <p>
+			Ora proviamo il caso del doppio 0
+		  </p>
+		  <ul>
+			<li>
+				Invertiamo i bit: <i>1111<sub>(2)</sub></i>
+			</li>
+			<li>
+				Aggiungiamo 1: 1111 + 1 = <i><mark>1</mark>0000<sub>(2)</sub></i>
+			</li>
+		  </ul>
+		  <p>
+			L'1 che avanza a sinistra <strong>si butta via</strong>! Risultato: 0<sub>(10)</sub> = 0000<sub>(2)</sub>
+		  </p>
+        </section>
+      </div>
+      <div class="teoria-container">
+        <section id="Eccesso" class="sezioni teoria">
+          <h2 class="bottom">Eccesso alla 2<sup>n-1</sup></h2>
+		  <p>
+            La rappresentazione in eccesso alla 2<sup>n-1</sup> è un metodo utilizzato per rappresentare numeri positivi e negativi in binario.
+            A differenza del Modulo e Segno, non utilizza un bit dedicato al segno, ma aggiunge un valore fisso, chiamato eccesso o bias, al
+            numero originale.
+          </p>
+          <p>
+            Per ottenere la rappresentazione binaria, bisogna sommare al numero originale il valore dell'eccesso, calcolato con la formula 2ⁿ⁻¹,
+            dove n indica il numero di bit utilizzati. Successivamente, il risultato della somma viene convertito in binario.
+          </p>
+          <p>
+			  <strong>Vantaggi</strong>:
+		  </p>
+          <ul>
+            <li>
+				Non esistono due rappresentazioni dello zero.
+			</li>
+            <li>
+				Non serve un bit dedicato al segno.
+			</li>
+            <li>
+                La rappresentazione è semplice da utilizzare per alcuni confronti
+                numerici.
+            </li>
+		  </ul>
+        </section>
+        <section class="sezioni esempi">
+          <h2 class="bottom">Esempi</h2>
+		  <p>
+            <span class="grassetto">Primo esempio</span>: rappresentare +5
+          </p>
+          <ul>
+            <li>
+                Si somma 5 + 128 = 133.
+            </li>
+            <li>
+              Convertendo 133 in binario si ottiene
+              <span class="evidenzia-grigio">10000101</span>.
+            </li>
+          </ul>
+          <p>
+            <span class="grassetto">Secondo esempio</span>: rappresentare −5
+          </p>
+          <ul>
+            <li>
+				Si somma −5 + 128 = 123.
+			</li>
+            <li>
+                Convertendo 123 in binario si ottiene <span class="evidenzia-grigio">01111011</span>.
+            </li>
+		  </ul>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p>
+		  TPSIT
+	  </p>
+      <p>
+		  Realizzato dalla class 3BI a.s. 2026-2027
+	  </p>
+      <p>
+		  ITIS "Leonardo da Vinci" di Carpi (MO)
+	  </p>
+    </footer>
+  </body>
+</html>
