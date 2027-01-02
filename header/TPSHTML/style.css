@@ -5,6 +5,7 @@ body {
   padding: 15px;
 }
 
+/* Header */
 header {
   background-color: #000066;
   color: white;
@@ -25,13 +26,18 @@ header img {
   height: 90px;
   border-radius: 8px;
 }
-header h1 a {
+
+header h1 {
   margin: 0;
+}
+
+header h1 a {
   font-size: 40px;
   text-decoration: none;
   color: white;
 }
 
+/* Menu di navigazione */
 nav {
   background-color: white;
   padding: 8px 5px;
@@ -49,7 +55,7 @@ nav ul.menu {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 0px;
 }
 
 nav li.dropdown {
@@ -61,8 +67,8 @@ nav a {
   color: #030340;
   text-decoration: none;
   font-weight: bold;
-  font-size: 12px;
-  padding: 8px 6px;
+  font-size: 13px;     /* prima era 11px */
+  padding: 8px 8px;    /* prima era 8px 5px */
   border-radius: 4px;
 }
 
@@ -104,81 +110,115 @@ nav li.dropdown:hover .dropdown-content {
   display: block;
 }
 
+/* Blocco bianco centrale (funziona con <main> e <section class="hero">) */
 main {
   max-width: 1200px;
-  margin: 15px auto;
+  margin: 20px auto;
+  padding: 24px 28px;
+  background-color: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
   box-sizing: border-box;
 }
 
 .hero {
-  background-color: white;
-  padding: 30px;
-  border-radius: 8px;
-  border: 1px solid grey;
-  text-align: center;
-  margin-bottom: 15px;
-  box-sizing: border-box;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .hero h2 {
+  margin: 0 0 6px 0;
   color: #000066;
-  margin-top: 0;
+  font-size: 24px;
 }
 
-/* 4 card sulla prima riga e 3 sulla seconda, riempiendo tutta la larghezza */
+.hero p {
+  margin: 0;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* Card: 4 sopra e 3 sotto, Git larga il doppio */
 .cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
 
 .card {
-  width: 250px;
-  flex-grow: 1;
-  background-color: white;
-  padding: 18px;
-  border-radius: 8px;
-  border: 1px solid grey;
-  border-top: 5px solid #0099B8;
-  box-sizing: border-box;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid #64748b;
+  border-radius: 6px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
 }
 
+.card:last-child {
+  grid-column: span 2;
+}
+
+.card:hover {
+  border-color: #000066;
+  background-color: #f1f5f9;
+}
+
 .card h3 {
-  color: #000066;
-  margin: 0 0 8px 0;
+  margin: 0 0 6px 0;
   font-size: 16px;
+  color: #000066;
+}
+
+.card h3 a {
+  color: #000066;
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  text-decoration: underline;
 }
 
 .card p {
+  margin: 0 0 12px 0;
   font-size: 14px;
+  color: #475569;
   line-height: 1.4;
-  margin: 0 0 16px 0;
+  font-style: italic;
 }
 
-.card a {
+.card > a {
   margin-top: auto;
   align-self: flex-start;
   color: #0099B8;
   font-weight: bold;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
 }
 
-.card a:hover {
+.card > a:hover {
   text-decoration: underline;
 }
 
+/* Footer (righe centrate una sotto l'altra) */
 footer {
   background-color: #000066;
-  color: white;
-  padding: 30px 20px;
+  color: #ffffff;
+  padding: 26px 20px;
   border-radius: 8px;
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
   border-top: 10px solid #0099B8;
   max-width: 1200px;
-  margin: 15px auto 0 auto;
+  margin: 24px auto 0 auto;
   box-sizing: border-box;
 }
+
+footer p {
+  margin: 0;
+}
+
